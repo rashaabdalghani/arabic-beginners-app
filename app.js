@@ -14,6 +14,7 @@ let currentIndex = 0;
 const arabicElement = document.querySelector("#arabic");
 const englishElement = document.querySelector("#english");
 const progressElement = document.querySelector("#progress");
+const statusElement = document.querySelector("#audio-status");
 
 function renderPhrase() {
   const phrase = phrases[currentIndex];
@@ -35,23 +36,21 @@ function findMSAVoice() {
 }
 
 function speakPhrase() {
-  if (!("speechSynthesis" in window)) {
-    alert("Speech synthesis is not supported by this browser.");
-    return;
-  }
+  const text = phrases[currentIndex].arabic;
+  const audio = new Audio(
+    `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&textlen=${encodeURIComponent(text.length)}&q=${encodeURIComponent(text)}`
+  );
 
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(phrases[currentIndex].arabic);
-  utterance.lang = "ar-XA";
-  utterance.rate = 0.82;
-  utterance.pitch = 1;
-
-  const voice = findMSAVoice();
-  if (voice) {
-    utterance.voice = voice;
-  }
-
-  window.speechSynthesis.speak(utterance);
+  statusElement.textContent = "Playing MSA pronunciation...";
+  audio.addEventListener("ended", () => {
+    statusElement.textContent = "";
+  });
+  audio.addEventListener("error", () => {
+    statusElement.textContent = "Audio could not play. Check your internet connection.";
+  });
+  audio.play().catch(() => {
+    statusElement.textContent = "Press the button again to allow audio.";
+  });
 }
 
 document.querySelector("#speak").addEventListener("click", speakPhrase);

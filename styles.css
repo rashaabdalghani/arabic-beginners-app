@@ -64,6 +64,13 @@ h1 {
   font-size: 1.3rem;
 }
 
+#audio-status {
+  min-height: 20px;
+  margin: 0;
+  color: #587066;
+  font-size: 0.9rem;
+}
+
 button {
   min-height: 48px;
   border: 0;
