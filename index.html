@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beginner Arabic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">Arabic beginners</p>
+      <h1>Learn Modern Standard Arabic</h1>
+      <p>Listen to clear MSA pronunciation, then repeat each word or phrase.</p>
+    </header>
+
+    <section class="phrase-card" aria-live="polite">
+      <div>
+        <p class="label">Arabic</p>
+        <p id="arabic" class="arabic" lang="ar"></p>
+      </div>
+      <div>
+        <p class="label">English</p>
+        <p id="english" class="english"></p>
+      </div>
+      <button id="speak" type="button">Listen in MSA</button>
+    </section>
+
+    <nav class="controls" aria-label="Lesson navigation">
+      <button id="previous" type="button">Previous</button>
+      <p id="progress"></p>
+      <button id="next" type="button">Next</button>
+    </nav>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
